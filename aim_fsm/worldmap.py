@@ -140,7 +140,6 @@ class ArucoMarkerObj(WorldObject):
         
 
 class WallObj(WorldObject):
-
     def __init__(self, wall_spec, x=0, y=0, z=0, theta=0):
         super().__init__(x=x, y=y, z=z, theta=theta)
         self.wall_spec = wall_spec
@@ -610,6 +609,8 @@ class WorldMap():
 
     def detect_missing_objects(self):
         for obj in self.objects.values():
+            if getattr(obj, 'is_fixed', False):
+                continue
             if not isinstance(obj, (ArucoMarkerObj,WallObj,DoorwayObj)) and \
                obj not in self.updated_objects and self.should_be_visible(obj):
                 if obj not in self.missing_objects:
@@ -695,7 +696,9 @@ class WorldMap():
     
     def update_visibilities(self):
         for obj in self.objects.values():
-            if obj not in self.updated_objects:
+            if getattr(obj, 'is_fixed', False):
+                obj.is_visible = True
+            elif obj not in self.updated_objects:
                 obj.is_visible = False
 
     def update_holding(self):
