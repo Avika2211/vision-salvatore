@@ -722,3 +722,4 @@ class LaunchProcess(StateNode):
             self.process = None
         super().stop()
         self.robot.erouter.delete_process_node(self)
+

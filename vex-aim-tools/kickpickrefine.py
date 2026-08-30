@@ -22,11 +22,11 @@ FOCAL_LENGTH = 396.3    # Ground-truth focal value
 CAMERA_HFOV_DEG = 62.0  # Horizontal angle ref
 
 # Model Paths
-SEG_MODEL_PATH = os.path.join(PROJECT_DIR, "bestieee.pt")
-CLS_MODEL_PATH = os.path.join(PROJECT_DIR, "different.pt")
+SEG_MODEL_PATH = os.path.join(PROJECT_DIR, "standing.pt")
+CLS_MODEL_PATH = os.path.join(PROJECT_DIR, "standinghalf.pt")
 FALLEN_MODEL_PRIMARY = os.path.join(PROJECT_DIR, "fallen.pt")
 FALLEN_MODEL_FALLBACK = os.path.join(
-    PROJECT_DIR, "runs_play_dominos", "play_dominos_seg_v1_img160", "weights", "bestieee.pt"
+    PROJECT_DIR, "runs_play_dominos", "play_dominos_seg_v1_img160", "weights", "standing.pt"
 )
 
 # Classifier / Preprocessing Params

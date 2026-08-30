@@ -45,9 +45,9 @@ class modelling(StateMachineProgram):
         
         detector = DominoWorldDetector(
             conf_threshold=0.35,
-            standing_weights="bestieee.pt",
+            standing_weights="standing.pt",
             fallen_weights="fallen.pt",
-            standing_label_weights="different.pt",
+            standing_label_weights="standinghalf.pt",
             fallen_label_weights="fallenhalf.pt",
             frame_skip=2,
         )
